@@ -4,6 +4,7 @@ import cors from "cors";
 import multer from "multer";
 import path from "path";
 import os from "os";
+import dns from "dns";
 import dotenv from "dotenv";
 import {
   addExperience,
@@ -27,6 +28,11 @@ import {
 } from "./controller/controller.js";
 
 dotenv.config();
+
+// Fix Windows local ISP/router DNS refusing MongoDB Atlas SRV queries
+if (!process.env.VERCEL) {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 
 const app = express();
 
@@ -75,7 +81,12 @@ const upload = multer({ storage });
 
 // Health check
 app.get("/", (req, res) => {
-  res.json({ success: true, message: "Portfolio API is running" });
+  res.json({
+    success: true,
+    message: "Portfolio API is running",
+    dbConnected: mongoose.connection.readyState === 1,
+    dbName: mongoose.connection.name || null
+  });
 });
 
 // Skills routes
