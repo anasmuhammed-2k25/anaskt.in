@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from './api';
 
 export const DEFAULT_PROFILE = {
   name: 'MUHAMMED ANAS K.T',
@@ -43,7 +43,7 @@ export const ProfileProvider = ({ children }) => {
 
   const refreshProfile = useCallback(() => {
     if (!API_URL) return;
-    fetch(`${API_URL}/profile`)
+    apiFetch(`${API_URL}/profile`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.success && data?.data) {

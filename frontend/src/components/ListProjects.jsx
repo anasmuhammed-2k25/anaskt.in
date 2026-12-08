@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaTrash, FaEdit } from "react-icons/fa";
 import "./Dashboard/dashboard.css";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../api';
 const FALLBACK_IMG = "/image/ChatGPT Image Apr 26, 2026, 07_44_44 PM.png";
 
 const resolveImg = (img) => {
@@ -31,7 +31,7 @@ const ListProjects = () => {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch(`${API_URL}/projects`);
+      const res = await apiFetch(`${API_URL}/projects`);
       const data = await res.json();
       if (data.success) setProjects(data.data);
     } catch {
@@ -46,7 +46,7 @@ const ListProjects = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this project?")) return;
     try {
-      const res = await fetch(`${API_URL}/projects/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`${API_URL}/projects/${id}`, { method: "DELETE" });
       const data = await res.json();
       if (data.success) setProjects((prev) => prev.filter((p) => p._id !== id));
     } catch {
@@ -86,7 +86,7 @@ const ListProjects = () => {
         formData.append("thumbnailUrl", editForm.thumbnailUrl);
       }
 
-      const res = await fetch(`${API_URL}/projects/${id}`, {
+      const res = await apiFetch(`${API_URL}/projects/${id}`, {
         method: "PUT",
         body: formData,
       });

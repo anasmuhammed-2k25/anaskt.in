@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaTrash, FaEnvelope } from 'react-icons/fa';
 import './Dashboard/dashboard.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../api';
 
 const Messages = () => {
   const navigate = useNavigate();
@@ -11,7 +11,7 @@ const Messages = () => {
 
   useEffect(() => {
     if (!API_URL) return;
-    fetch(`${API_URL}/contact`)
+    apiFetch(`${API_URL}/contact`)
       .then((r) => r.json())
       .then((d) => {
         if (d.success && Array.isArray(d.data)) setMessages(d.data);
@@ -22,7 +22,7 @@ const Messages = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this message?')) return;
     try {
-      const res = await fetch(`${API_URL}/contact/${id}`, { method: 'DELETE' });
+      const res = await apiFetch(`${API_URL}/contact/${id}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
         setMessages((prev) => prev.filter((m) => m._id !== id));

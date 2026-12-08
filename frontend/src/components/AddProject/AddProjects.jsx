@@ -5,7 +5,7 @@ import "./addprojects.css";
 import Input from "../Input/Input";
 import Button from "../Button/Button";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../../api';
 
 const AddProjects = () => {
   const navigate = useNavigate();
@@ -81,7 +81,7 @@ const AddProjects = () => {
         formData.append("thumbnailUrl", form.thumbnailUrl.trim());
       }
 
-      const res = await fetch(`${API_URL}/projects`, {
+      const res = await apiFetch(`${API_URL}/projects`, {
         method: "POST",
         body: formData,
       });

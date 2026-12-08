@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { FiBriefcase, FiAward, FiMapPin, FiCalendar } from 'react-icons/fi';
 import './Experience.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../../api';
 
 const fallbackExperience = [
   {
@@ -61,7 +61,7 @@ const Experience = () => {
 
   useEffect(() => {
     if (!API_URL) return;
-    fetch(`${API_URL}/experience`)
+    apiFetch(`${API_URL}/experience`)
       .then((r) => r.json())
       .then((result) => {
         if (result.success && Array.isArray(result.data) && result.data.length > 0) {

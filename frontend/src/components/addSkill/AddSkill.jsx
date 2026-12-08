@@ -5,7 +5,7 @@ import "./addskill.css";
 import Input from "../Input/Input";
 import Button from "../Button/Button";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../../api';
 
 const AddSkill = () => {
   const navigate = useNavigate();
@@ -35,7 +35,7 @@ const AddSkill = () => {
     if (!validate()) return;
 
     try {
-      const res = await fetch(`${API_URL}/skills`, {
+      const res = await apiFetch(`${API_URL}/skills`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

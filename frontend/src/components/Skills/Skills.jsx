@@ -21,7 +21,7 @@ import { VscVscode } from 'react-icons/vsc';
 import { FiCode, FiServer, FiDatabase, FiTool, FiZap } from 'react-icons/fi';
 import './Skills.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../../api';
 
 const SKILL_ICONS = {
   'react.js':          { icon: SiReact,      role: 'UI Library' },
@@ -147,7 +147,7 @@ const Skills = () => {
 
   useEffect(() => {
     if (!API_URL) return;
-    fetch(`${API_URL}/skills`)
+    apiFetch(`${API_URL}/skills`)
       .then((r) => r.json())
       .then((res) => {
         if (res.success && Array.isArray(res.data) && res.data.length > 0) {

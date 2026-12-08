@@ -6,7 +6,7 @@ import { FiCheck, FiAlertCircle, FiSend, FiCopy, FiArrowUpRight, FiMapPin } from
 import { useProfile } from '../../ProfileContext';
 import './Contact.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../../api';
 const EMAILJS_SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -73,7 +73,7 @@ const Contact = () => {
 
     try {
       if (API_URL) {
-        const res = await fetch(`${API_URL}/contact`, {
+        const res = await apiFetch(`${API_URL}/contact`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, message: fullMessage }),

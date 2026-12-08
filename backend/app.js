@@ -55,7 +55,23 @@ const ensureDbConnected = async () => {
 
 ensureDbConnected();
 
-app.use(cors());
+const allowedOrigins = new Set([
+  "https://anaskt.in",
+  "https://www.anaskt.in",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173"
+]);
+
+app.use(cors({
+  origin(origin, callback) {
+    // Permit non-browser clients that do not send an Origin header.
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error("Origin is not allowed by CORS"));
+  },
+  credentials: true,
+  methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

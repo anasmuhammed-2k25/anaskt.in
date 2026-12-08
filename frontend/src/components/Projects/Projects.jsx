@@ -4,7 +4,7 @@ import { FaGithub } from 'react-icons/fa';
 import { FiExternalLink, FiChevronLeft, FiChevronRight, FiBookOpen, FiArrowUpRight } from 'react-icons/fi';
 import './Projects.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../../api';
 const DEFAULT_FALLBACK_IMG = '/image/ChatGPT Image Apr 26, 2026, 07_44_44 PM.png';
 
 const fallbackProjects = [
@@ -194,7 +194,7 @@ const Projects = () => {
 
   useEffect(() => {
     if (!API_URL) return;
-    fetch(`${API_URL}/projects`)
+    apiFetch(`${API_URL}/projects`)
       .then((r) => r.json())
       .then((d) => {
         if (d.success && Array.isArray(d.data) && d.data.length > 0) {

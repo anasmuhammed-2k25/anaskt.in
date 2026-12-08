@@ -4,7 +4,7 @@ import { FaArrowLeft, FaSave } from 'react-icons/fa';
 import { useProfile } from '../ProfileContext';
 import './Dashboard/dashboard.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../api';
 
 const EditProfile = () => {
   const navigate = useNavigate();
@@ -53,7 +53,7 @@ const EditProfile = () => {
       if (aboutFile) fd.append('aboutImage', aboutFile);
       if (resumeFile) fd.append('resume', resumeFile);
 
-      const res = await fetch(`${API_URL}/profile`, {
+      const res = await apiFetch(`${API_URL}/profile`, {
         method: 'PUT',
         body: fd,
       });

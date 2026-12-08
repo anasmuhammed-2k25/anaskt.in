@@ -5,7 +5,7 @@ import * as FaIcons from "react-icons/fa";
 import * as SiIcons from "react-icons/si";
 import "./Dashboard/dashboard.css";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../api';
 
 const getIcon = (iconName) => FaIcons[iconName] || SiIcons[iconName] || null;
 
@@ -17,7 +17,7 @@ const ListSkills = () => {
 
   const fetchSkills = async () => {
     try {
-      const res = await fetch(`${API_URL}/skills`);
+      const res = await apiFetch(`${API_URL}/skills`);
       const data = await res.json();
       if (data.success) setSkills(data.data);
     } catch {
@@ -32,7 +32,7 @@ const ListSkills = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this skill?")) return;
     try {
-      const res = await fetch(`${API_URL}/skills/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`${API_URL}/skills/${id}`, { method: "DELETE" });
       const data = await res.json();
       if (data.success) setSkills((prev) => prev.filter((s) => s._id !== id));
     } catch {
@@ -51,7 +51,7 @@ const ListSkills = () => {
 
   const handleUpdate = async (id) => {
     try {
-      const res = await fetch(`${API_URL}/skills/${id}`, {
+      const res = await apiFetch(`${API_URL}/skills/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editForm),

@@ -5,7 +5,7 @@ import "./addexperience.css";
 import Input from "../components/Input/Input";
 import Button from "../components/Button/Button";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { API_URL, apiFetch } from '../api';
 
 const AddExperience = () => {
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ const AddExperience = () => {
     if (!validate()) return;
 
     try {
-      const res = await fetch(`${API_URL}/experience`, {
+      const res = await apiFetch(`${API_URL}/experience`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

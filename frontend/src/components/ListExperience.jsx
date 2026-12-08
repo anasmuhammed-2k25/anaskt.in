@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaTrash, FaEdit } from "react-icons/fa";
 import "./Dashboard/dashboard.css";
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL, apiFetch } from '../api';
 
 const ListExperience = () => {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const ListExperience = () => {
 
   const fetchExperience = async () => {
     try {
-      const res = await fetch(`${API_URL}/experience`);
+      const res = await apiFetch(`${API_URL}/experience`);
       const data = await res.json();
       if (data.success) {
         setExperience(data.data);
@@ -35,7 +35,7 @@ const ListExperience = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this experience?")) return;
     try {
-      const res = await fetch(`${API_URL}/experience/${id}`, {
+      const res = await apiFetch(`${API_URL}/experience/${id}`, {
         method: "DELETE",
       });
       const data = await res.json();
@@ -65,7 +65,7 @@ const ListExperience = () => {
 
   const handleUpdate = async (id) => {
     try {
-      const res = await fetch(`${API_URL}/experience/${id}`, {
+      const res = await apiFetch(`${API_URL}/experience/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editForm),
