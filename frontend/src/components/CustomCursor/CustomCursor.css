@@ -1,0 +1,33 @@
+/* Custom Cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--c-cream);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999999;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(242,237,230,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999998;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.cursor-ring.hovered {
+  border-color: var(--c-cream);
+  transform: scale(1.5);
+}
+
+@media (max-width: 1024px) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+}

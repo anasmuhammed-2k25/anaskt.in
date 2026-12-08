@@ -1,0 +1,38 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.input-group label {
+  color: #f87171;
+  font-family: var(--font-mono);
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 28, 34, 0.34);
+  background: #0B0506;
+  color: #f5f2eb;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(196, 30, 37, 0.2);
+}
+
+.input-group input.error {
+  border-color: #ef4444;
+}

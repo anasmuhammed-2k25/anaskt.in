@@ -1,0 +1,79 @@
+.add-project-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 50% 45% at 85% 15%, rgba(168, 16, 22, 0.22) 0%, transparent 65%),
+    #060405;
+  padding: 2rem;
+}
+
+.add-project-container .card {
+  background: linear-gradient(155deg, rgba(20, 9, 11, 0.95) 0%, rgba(9, 4, 5, 0.98) 100%);
+  padding: 2.5rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(168, 28, 34, 0.36);
+}
+
+.add-project-container h2 {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  color: #ffffff;
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.add-project-container input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed rgba(168, 28, 34, 0.45);
+  border-radius: 8px;
+  background: #0B0506;
+  color: #b5aeaa;
+  cursor: pointer;
+}
+
+.add-project-container input[type="file"]:hover {
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(168, 28, 34, 0.36);
+}
+
+.thumbnail-upload-box {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(158, 26, 32, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.32);
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 12px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.success-text {
+  color: #22c55e;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 600;
+}

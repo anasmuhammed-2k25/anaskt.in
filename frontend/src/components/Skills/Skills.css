@@ -1,0 +1,351 @@
+/* ════════════════════════════════════════════════════════════
+   SKILLS — Split Editorial Command Matrix
+   Obsidian Black & Crimson Red · Zero Progress Bars · Sculptural Cards
+════════════════════════════════════════════════════════════ */
+
+.skills-matrix-section {
+  position: relative;
+  background: #060405;
+  padding: var(--section-py) 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(168, 28, 34, 0.3);
+}
+
+.skills-matrix-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 56% at 85% 32%, rgba(168, 16, 22, 0.24) 0%, transparent 66%),
+    radial-gradient(circle at 12% 82%, rgba(122, 10, 15, 0.16) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.skills-matrix-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.skills-split-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ── Left Rail ── */
+.skills-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.skills-rail-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #dc2626;
+  margin-bottom: 10px;
+}
+
+.skills-rail-title {
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: clamp(3rem, 5.2vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+}
+
+.skills-rail-accent {
+  color: #c41e25;
+}
+
+.skills-rail-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--c-text-muted);
+  margin: 0;
+  max-width: 320px;
+}
+
+/* Vertical Rail Navigation */
+.skills-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rail-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 28, 34, 0.22);
+  background: rgba(14, 7, 8, 0.72);
+  color: var(--c-text-muted);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.rail-tab:hover {
+  border-color: rgba(220, 38, 38, 0.52);
+  color: #ffffff;
+}
+
+.rail-tab.active {
+  border-color: rgba(239, 68, 68, 0.72);
+  color: #ffffff;
+}
+
+.rail-active-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(185, 28, 28, 0.28) 0%, rgba(122, 10, 15, 0.12) 100%);
+  border-left: 3px solid #ef4444;
+  z-index: 0;
+}
+
+.rail-tab-left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rail-tab-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.rail-tab-icon {
+  opacity: 0.85;
+}
+
+.rail-tab-label {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.rail-tab-count {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e7e5e4;
+}
+
+/* ── Right Stage: Sculptural Matrix Cards ── */
+.skills-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skills-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.matrix-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 18px;
+  background: linear-gradient(155deg, rgba(22, 10, 12, 0.94) 0%, rgba(10, 5, 6, 0.98) 100%);
+  border: 1px solid rgba(168, 28, 34, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 130px;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.matrix-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.75), transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.matrix-card:hover {
+  border-color: rgba(239, 68, 68, 0.68);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(185, 28, 28, 0.2);
+}
+
+.matrix-card:hover::before {
+  opacity: 1;
+}
+
+.matrix-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.matrix-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(158, 26, 32, 0.16);
+  border: 1px solid rgba(220, 38, 38, 0.36);
+  color: #f87171;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.matrix-card:hover .matrix-icon-box {
+  background: #b91c1c;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.matrix-card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+}
+
+.matrix-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.matrix-card-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.matrix-card-role {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #fca5a5;
+  opacity: 0.82;
+}
+
+.matrix-card-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.12), transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Bottom Soft Skills & Architecture Panel ── */
+.skills-soft-panel {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(14, 7, 8, 0.85);
+  border: 1px solid rgba(168, 28, 34, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skills-soft-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #dc2626;
+}
+
+.skills-soft-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-soft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: #080405;
+  border: 1px solid rgba(168, 28, 34, 0.34);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #e7e5e4;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.skills-soft-pill:hover {
+  border-color: #ef4444;
+  background: rgba(158, 26, 32, 0.18);
+}
+
+.soft-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #dc2626;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .skills-matrix-inner {
+    padding: 0 32px;
+  }
+  .skills-split-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .skills-rail-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .skills-matrix-inner {
+    padding: 0 20px;
+  }
+  .skills-rail-nav {
+    grid-template-columns: 1fr;
+  }
+  .skills-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .skills-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

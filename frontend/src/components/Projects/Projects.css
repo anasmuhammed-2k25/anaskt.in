@@ -1,0 +1,469 @@
+/* ════════════════════════════════════════════════════════════
+   PROJECTS — Sleek Editorial Case-Study Book Spread
+   3D Scroll-Driven Page Turn · Obsidian & Crimson Glass Aesthetic
+════════════════════════════════════════════════════════════ */
+
+.projects-book-section {
+  position: relative;
+  background: #060405;
+  border-top: 1px solid rgba(168, 28, 34, 0.3);
+  border-bottom: 1px solid rgba(168, 28, 34, 0.3);
+  height: calc(var(--book-pages, 3) * 90vh + 40vh);
+}
+
+.projects-book-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 64px;
+  background:
+    radial-gradient(ellipse 46% 52% at 82% 46%, rgba(168, 16, 22, 0.2) 0%, transparent 70%),
+    #060405;
+}
+
+.projects-book-inner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Header & Controls ── */
+.book-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.projects-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.projects-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--c-accent);
+  font-weight: 600;
+  padding-top: 4px;
+}
+
+.book-section-heading {
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.book-heading-accent {
+  color: #c41e25;
+}
+
+.book-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.book-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+}
+
+.book-nav-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(16, 7, 9, 0.95);
+  border: 1px solid rgba(168, 28, 34, 0.36);
+}
+
+.book-dot-btn,
+.book-arrow-btn {
+  border: none;
+  background: transparent;
+  color: var(--c-text-muted);
+  cursor: pointer;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.book-dot-btn {
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.book-dot-btn.active {
+  background: #c41e25;
+  color: #ffffff;
+}
+
+.book-dot-btn:hover:not(.active),
+.book-arrow-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(158, 26, 32, 0.25);
+}
+
+.book-arrow-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.book-arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── 3D Book Perspective Deck ── */
+.book-deck-perspective {
+  perspective: 1800px;
+  width: 100%;
+}
+
+.book-deck-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 61vh, 530px);
+  transform-style: preserve-3d;
+}
+
+/* Individual Book Spread Page */
+.book-page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 40px;
+  padding: 32px 36px;
+  border-radius: 8px 20px 20px 8px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(168, 20, 26, 0.16) 0%, transparent 52%),
+    linear-gradient(155deg, #12080A 0%, #070304 100%);
+  border: 1px solid rgba(168, 28, 34, 0.4);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.9);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.book-page--active {
+  pointer-events: auto;
+}
+
+.book-spine-crease {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: linear-gradient(
+    90deg,
+    rgba(220, 38, 38, 0.42) 0%,
+    rgba(0, 0, 0, 0.65) 48%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Giant Folio Watermark */
+.book-page-watermark {
+  position: absolute;
+  right: 28px;
+  top: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 9rem;
+  line-height: 0.85;
+  color: rgba(196, 30, 37, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Left Spread: Showcase Image Frame */
+.book-spread-media {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.book-img-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: #060405;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+}
+
+.book-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.55s var(--ease-smooth);
+}
+
+.book-page--active:hover .book-img {
+  transform: scale(1.04);
+}
+
+.book-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 4, 5, 0.06) 0%, rgba(6, 4, 5, 0.75) 100%);
+  pointer-events: none;
+}
+
+.book-img-corner-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(6, 4, 5, 0.85);
+  border: 1px solid rgba(220, 38, 38, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #f5f2eb;
+}
+
+/* Right Spread: Editorial Content */
+.book-spread-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 0;
+}
+
+.book-content-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.book-page-folio {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ef4444;
+}
+
+.book-cat-pill {
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(185, 28, 28, 0.16);
+  border: 1px solid rgba(220, 38, 38, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fca5a5;
+}
+
+.book-project-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.book-title-accent {
+  width: 52px;
+  height: 2px;
+  background: linear-gradient(90deg, #dc2626, transparent);
+}
+
+.book-project-desc {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: #cbc4c0;
+  margin: 0;
+}
+
+.book-content-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.book-tech-pill {
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(168, 28, 34, 0.32);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #e7e5e4;
+}
+
+.book-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.book-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #c41e25 0%, #8f1116 100%);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196, 30, 37, 0.45);
+}
+
+.book-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(168, 28, 34, 0.42);
+  color: #f5f2eb;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.book-btn-secondary:hover {
+  border-color: #ef4444;
+  background: rgba(158, 26, 32, 0.18);
+}
+
+/* Bottom Progress Track */
+.book-progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.book-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #9e1a20, #ef4444);
+}
+
+/* ── Mobile Fallback List ── */
+.projects-mobile-list {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .projects-book-inner {
+    padding: 0 32px;
+  }
+  .book-page {
+    gap: 24px;
+    padding: 24px 26px;
+  }
+}
+
+@media (max-width: 860px) {
+  .projects-book-section {
+    height: auto;
+    padding: var(--section-py-sm) 0;
+  }
+  .projects-book-sticky {
+    display: none;
+  }
+  .projects-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 20px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .mobile-project-card {
+    background: linear-gradient(155deg, #12080A 0%, #070304 100%);
+    border: 1px solid rgba(168, 28, 34, 0.36);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-project-card .book-img-frame {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    border: none;
+    border-bottom: 1px solid rgba(168, 28, 34, 0.28);
+    border-radius: 0;
+  }
+  .mobile-project-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

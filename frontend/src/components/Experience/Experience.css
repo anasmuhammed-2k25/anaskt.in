@@ -1,0 +1,300 @@
+/* ════════════════════════════════════════════════════════════
+   EXPERIENCE — Interactive Crimson Timeline & Milestone Deck
+════════════════════════════════════════════════════════════ */
+
+.experience-section {
+  background: #060405;
+  padding: var(--section-py) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 52% at 14% 35%, rgba(168, 16, 22, 0.18) 0%, transparent 65%),
+    radial-gradient(circle at 86% 78%, rgba(122, 10, 15, 0.14) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.experience-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ── Top Header + Filter Tabs ── */
+.experience-top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 52px;
+  flex-wrap: wrap;
+}
+
+.experience-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.experience-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--c-accent);
+  font-weight: 600;
+  padding-top: 6px;
+}
+
+.exp-display-title {
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: clamp(2.5rem, 4.6vw, 3.8rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.exp-title-accent {
+  color: #c41e25;
+}
+
+.exp-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(16, 7, 9, 0.92);
+  border: 1px solid rgba(168, 28, 34, 0.34);
+  border-radius: 9999px;
+}
+
+.exp-filter-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.exp-filter-btn:hover,
+.exp-filter-btn.active {
+  color: #ffffff;
+}
+
+.exp-filter-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #c41e25 0%, #8f1116 100%);
+  z-index: 0;
+}
+
+.exp-filter-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Scroll-Drawn Timeline Spine ── */
+.experience-timeline-wrap {
+  position: relative;
+  max-width: 900px;
+  padding-left: 44px;
+}
+
+.experience-spine-track {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: rgba(168, 28, 34, 0.22);
+}
+
+.experience-spine-fill {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(180deg, #dc2626 0%, #9e1a20 70%, #ef4444 100%);
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.65);
+  transform-origin: top center;
+  will-change: transform;
+  z-index: 2;
+}
+
+.experience-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Milestone Entry & Card ── */
+.experience-entry {
+  position: relative;
+}
+
+.exp-node-dot {
+  position: absolute;
+  left: -39px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c41e25;
+  border: 3px solid #060405;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.75);
+  z-index: 3;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-entry:hover .exp-node-dot {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3px #ef4444, 0 0 16px rgba(239, 68, 68, 0.75);
+}
+
+.exp-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 26px 28px;
+  background: linear-gradient(155deg, rgba(20, 9, 11, 0.94) 0%, rgba(9, 4, 5, 0.98) 100%);
+  border: 1px solid rgba(168, 28, 34, 0.3);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.exp-card:hover {
+  border-color: rgba(239, 68, 68, 0.68);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 30px rgba(185, 28, 28, 0.16);
+}
+
+.exp-card-watermark {
+  position: absolute;
+  right: 22px;
+  bottom: -14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 6.2rem;
+  line-height: 0.85;
+  color: rgba(196, 30, 37, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.exp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.exp-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.exp-type-badge.work {
+  background: rgba(196, 30, 37, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.exp-type-badge.edu {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(168, 28, 34, 0.34);
+  color: #e7e5e4;
+}
+
+.exp-year-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f87171;
+}
+
+.exp-role {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+}
+
+.exp-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+  color: #d6d3d1;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.exp-company svg {
+  color: #dc2626;
+}
+
+.exp-desc {
+  position: relative;
+  z-index: 2;
+  font-size: 0.925rem;
+  color: var(--c-text-muted);
+  line-height: 1.72;
+  margin: 0;
+  max-width: 700px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .experience-inner {
+    padding: 0 20px;
+  }
+  .experience-timeline-wrap {
+    padding-left: 30px;
+  }
+  .experience-spine-track,
+  .experience-spine-fill {
+    left: 6px;
+  }
+  .exp-node-dot {
+    left: -30px;
+    width: 12px;
+    height: 12px;
+  }
+  .exp-card {
+    padding: 20px;
+  }
+  .exp-filter-bar {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
