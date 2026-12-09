@@ -355,6 +355,13 @@
   }
 }
 
+@media (max-width: 860px) {
+  /* Hide overlapping name signature over cutout in mobile view */
+  .about-signature-block {
+    display: none !important;
+  }
+}
+
 @media (max-width: 820px) {
   .about-poster-section {
     min-height: auto;

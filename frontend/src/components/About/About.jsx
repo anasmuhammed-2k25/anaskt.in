@@ -102,10 +102,10 @@ const About = () => {
         <motion.div
           className="about-giant-wrap"
           style={isMobile ? undefined : { y: titleY, scale: titleScale }}
-          initial={{ opacity: 0 }}
+          initial={isMobile ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
         >
           <h2 className="about-giant-title" aria-label="About Me">
             <span className="about-word-white">ABOUT</span>{' '}
@@ -117,44 +117,46 @@ const About = () => {
           <motion.div
             className="about-cutout-col"
             style={isMobile ? undefined : { y: cutoutY, scale: cutoutScale }}
-            initial={{ opacity: 0 }}
+            initial={isMobile ? false : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
           >
             <div className="about-cutout-halo" aria-hidden="true" />
             <img
               src={aboutImgSrc}
               alt={profile.name}
               className="about-cutout-img"
-              loading="lazy"
+              decoding="async"
               onError={(e) => {
                 e.currentTarget.src = '/image/anas_hero_cutout.png';
               }}
             />
 
-            <motion.div
-              className="about-signature-block"
-              style={isMobile ? undefined : { y: signatureY }}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true }}
-            >
-              <span className="about-signature-script">Muhammed Anas</span>
-              <span className="about-signature-sub">
-                {profile.role} · {profile.location}
-              </span>
-            </motion.div>
+            {!isMobile && (
+              <motion.div
+                className="about-signature-block"
+                style={{ y: signatureY }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 'some' }}
+              >
+                <span className="about-signature-script">Muhammed Anas</span>
+                <span className="about-signature-sub">
+                  {profile.role} · {profile.location}
+                </span>
+              </motion.div>
+            )}
           </motion.div>
 
           <motion.div
             className="about-bio-col"
             style={isMobile ? undefined : { y: bioY }}
-            initial={{ opacity: 0 }}
+            initial={isMobile ? false : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
           >
             <span className="about-eyebrow-tag">01 // WHO I AM</span>
 

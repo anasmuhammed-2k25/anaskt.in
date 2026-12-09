@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
-import { FiExternalLink, FiChevronLeft, FiChevronRight, FiBookOpen, FiArrowUpRight } from 'react-icons/fi';
+import { FiExternalLink, FiChevronLeft, FiChevronRight, FiBookOpen, FiArrowUpRight, FiLayers } from 'react-icons/fi';
 import './Projects.css';
 
 import { API_URL, apiFetch } from '../../api';
 import { useMediaQuery } from '../../utils/useIsMobile';
-
-const DEFAULT_FALLBACK_IMG = '/image/ChatGPT Image Apr 26, 2026, 07_44_44 PM.png';
 
 const fallbackProjects = [
   {
@@ -19,7 +17,6 @@ const fallbackProjects = [
     tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Razorpay'],
     github: 'https://github.com/anasmuhammed-2k25/Freshora-market.git',
     demo: 'https://github.com/anasmuhammed-2k25/Freshora-market.git',
-    image: DEFAULT_FALLBACK_IMG,
   },
   {
     _id: 'p2',
@@ -30,7 +27,6 @@ const fallbackProjects = [
     tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Auth'],
     github: 'https://github.com/anasmuhammed-2k25/catering',
     demo: 'https://github.com/anasmuhammed-2k25/catering',
-    image: DEFAULT_FALLBACK_IMG,
   },
   {
     _id: 'p3',
@@ -41,19 +37,67 @@ const fallbackProjects = [
     tags: ['Next.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM'],
     github: 'https://github.com/misriyaa/erp-intern.git',
     demo: 'https://github.com/misriyaa/erp-intern.git',
-    image: DEFAULT_FALLBACK_IMG,
   },
 ];
 
 const resolveProjectImgUrl = (path) => {
-  if (!path) return DEFAULT_FALLBACK_IMG;
-  if (path.startsWith('http') || path.startsWith('/image/')) return path;
-  if (path.startsWith('/')) return `${API_URL || ''}${path}`;
-  return `${API_URL || ''}/images/${path}`;
+  if (!path) return '';
+  if (path.includes('ChatGPT Image Apr 26, 2026')) return '';
+  if (path.startsWith('http') || path.startsWith('/image/')) return encodeURI(path);
+  if (path.startsWith('/')) return encodeURI(`${API_URL || ''}${path}`);
+  return encodeURI(`${API_URL || ''}/images/${path}`);
+};
+
+/* ── Editorial Case-Study Preview Frame (Image or Bespoke UI Mockup) ─ */
+const ProjectPreviewFrame = ({ project, folioNum }) => {
+  const rawSrc = resolveProjectImgUrl(project?.thumbnail || project?.image);
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = Boolean(rawSrc) && !imgFailed;
+
+  return (
+    <div className="book-img-frame">
+      {showImage ? (
+        <img
+          src={rawSrc}
+          alt={project.title}
+          className="book-img"
+          decoding="async"
+          onError={() => setImgFailed(true)}
+        />
+      ) : (
+        <div className="book-mockup-cover" aria-hidden="true">
+          <div className="mockup-browser-bar">
+            <span className="mockup-dots">
+              <span /><span /><span />
+            </span>
+            <span className="mockup-domain">anaskt.in // project-{folioNum}</span>
+          </div>
+          <div className="mockup-canvas">
+            <span className="mockup-big-num">{folioNum}</span>
+            <div className="mockup-badge-line">
+              <FiLayers size={14} />
+              <span>{project.category || 'Full-Stack App'}</span>
+            </div>
+            <div className="mockup-title-ghost">{project.title}</div>
+            <div className="mockup-stack-row">
+              {(project.tags || []).slice(0, 3).map((tag) => (
+                <span key={tag} className="mockup-chip">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="book-img-overlay" aria-hidden="true" />
+      <div className="book-img-corner-badge">
+        <span>CASE STUDY {folioNum}</span>
+        <FiArrowUpRight size={13} />
+      </div>
+    </div>
+  );
 };
 
 /* ── Single 3D Flipping Book Page Spread (Desktop) ── */
-const BookPageSpread = ({ p, i, total, progress, src, isActive }) => {
+const BookPageSpread = ({ p, i, total, progress, isActive }) => {
   const isLast = i === total - 1;
   const slice = 1 / total;
   const turnStart = i * slice + slice * 0.12;
@@ -105,22 +149,7 @@ const BookPageSpread = ({ p, i, total, progress, src, isActive }) => {
 
       {/* Left Spread: Floating Preview Frame */}
       <div className="book-spread-media">
-        <div className="book-img-frame">
-          <img
-            src={src}
-            alt={p.title}
-            className="book-img"
-            loading="lazy"
-            onError={(e) => {
-              e.target.src = DEFAULT_FALLBACK_IMG;
-            }}
-          />
-          <div className="book-img-overlay" aria-hidden="true" />
-          <div className="book-img-corner-badge">
-            <span>CASE STUDY {folioNum}</span>
-            <FiArrowUpRight size={13} />
-          </div>
-        </div>
+        <ProjectPreviewFrame project={p} folioNum={folioNum} />
       </div>
 
       {/* Right Spread: Clean Editorial Typography & Actions */}
@@ -279,7 +308,6 @@ const DesktopProjectsBook = ({ projects }) => {
                   i={i}
                   total={projects.length}
                   progress={smoothProgress}
-                  src={resolveProjectImgUrl(p?.thumbnail || p?.image)}
                   isActive={activeIndex === i}
                 />
               ))}
@@ -399,22 +427,7 @@ const MobileProjectsDeck = ({ projects }) => {
               ref={(el) => { cardRefs.current[i] = el; }}
               className={`mobile-project-card ${activeIndex === i ? 'active' : ''}`}
             >
-              <div className="book-img-frame">
-                <img
-                  src={resolveProjectImgUrl(p?.thumbnail || p?.image)}
-                  alt={p.title}
-                  className="book-img"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.target.src = DEFAULT_FALLBACK_IMG;
-                  }}
-                />
-                <div className="book-img-overlay" aria-hidden="true" />
-                <div className="book-img-corner-badge">
-                  <span>CASE STUDY {folioNum}</span>
-                  <FiArrowUpRight size={12} />
-                </div>
-              </div>
+              <ProjectPreviewFrame project={p} folioNum={folioNum} />
 
               <div className="mobile-project-body">
                 <div className="book-meta-row">
