@@ -3,6 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 99999;
+  pointer-events: none;
 }
 
 .preloader-curtain {
@@ -11,6 +12,8 @@
   width: 100%;
   height: 50.5%;
   background: var(--c-dark);
+  will-change: transform;
+  pointer-events: auto;
 }
 
 .curtain-top { top: 0; }
@@ -135,4 +138,10 @@
   font-size: 0.65rem;
   color: var(--c-text-muted);
   letter-spacing: 0.1em;
+}
+
+@media (max-width: 480px) {
+  .preloader-content { padding: 0 20px; text-align: center; }
+  .preloader-classic-title { letter-spacing: 0.18em; }
+  .gold-line { width: 24px; }
 }

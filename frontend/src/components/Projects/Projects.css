@@ -150,7 +150,7 @@
 .book-deck-stage {
   position: relative;
   width: 100%;
-  height: clamp(440px, 61vh, 530px);
+  height: clamp(460px, 65vh, 540px);
   transform-style: preserve-3d;
 }
 
@@ -199,9 +199,9 @@
   right: 28px;
   top: -10px;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 9rem;
+  font-size: clamp(5.5rem, 8vw, 8.5rem);
   line-height: 0.85;
-  color: rgba(196, 30, 37, 0.08);
+  color: rgba(196, 30, 37, 0.06);
   pointer-events: none;
   user-select: none;
 }
@@ -270,14 +270,20 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
-  padding: 8px 0;
+  gap: 14px;
+  padding: 4px 0;
+  min-height: 0;
+  height: 100%;
 }
 
 .book-content-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .book-meta-row {
@@ -414,9 +420,79 @@
   background: linear-gradient(90deg, #9e1a20, #ef4444);
 }
 
-/* ── Mobile Fallback List ── */
-.projects-mobile-list {
+/* ── Mobile Swipeable Book Deck ── */
+.mobile-book-header-wrap,
+.projects-mobile-header-wrap {
+  padding: 0 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mobile-book-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mobile-book-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 20px 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobile-book-track::-webkit-scrollbar {
   display: none;
+}
+
+.mobile-project-card {
+  position: relative;
+  flex: 0 0 calc(100% - 14px);
+  max-width: 440px;
+  scroll-snap-align: center;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(168, 20, 26, 0.16) 0%, transparent 52%),
+    linear-gradient(155deg, #12080A 0%, #070304 100%);
+  border: 1px solid rgba(168, 28, 34, 0.36);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mobile-project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.75), transparent);
+  z-index: 3;
+}
+
+.mobile-project-card.active {
+  border-color: rgba(239, 68, 68, 0.65);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.85), 0 0 26px rgba(185, 28, 28, 0.16);
+}
+
+.mobile-book-progress-wrap {
+  padding: 6px 20px 0;
+}
+
+.mobile-book-progress-fill {
+  transform-origin: 0% 50%;
+  transition: transform 0.28s var(--ease-smooth);
 }
 
 @media (max-width: 1024px) {
@@ -433,37 +509,48 @@
   .projects-book-section {
     height: auto;
     padding: var(--section-py-sm) 0;
-  }
-  .projects-book-sticky {
-    display: none;
-  }
-  .projects-mobile-list {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: 0 20px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .mobile-project-card {
-    background: linear-gradient(155deg, #12080A 0%, #070304 100%);
-    border: 1px solid rgba(168, 28, 34, 0.36);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    background:
+      radial-gradient(ellipse 62% 48% at 85% 24%, rgba(168, 16, 22, 0.18) 0%, transparent 70%),
+      #060405;
   }
   .mobile-project-card .book-img-frame {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9.5;
     height: auto;
     border: none;
-    border-bottom: 1px solid rgba(168, 28, 34, 0.28);
+    border-bottom: 1px solid rgba(168, 28, 34, 0.3);
     border-radius: 0;
+    box-shadow: none;
   }
   .mobile-project-body {
-    padding: 20px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    flex: 1;
+    gap: 11px;
+  }
+  .mobile-project-body .book-project-title {
+    font-size: 1.24rem;
+  }
+  .mobile-project-body .book-project-desc {
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+  .mobile-project-body .book-links {
+    margin-top: auto;
+    padding-top: 6px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+    gap: 10px;
+  }
+  .mobile-project-body .book-btn-primary,
+  .mobile-project-body .book-btn-secondary {
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+  .book-arrow-btn,
+  .book-dot-btn {
+    min-height: 36px;
   }
 }

@@ -1,7 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
-import * as FaIcons from 'react-icons/fa';
-import * as SiIcons from 'react-icons/si';
 import {
   SiReact,
   SiJavascript,
@@ -22,6 +20,8 @@ import { FiCode, FiServer, FiDatabase, FiTool, FiZap } from 'react-icons/fi';
 import './Skills.css';
 
 import { API_URL, apiFetch } from '../../api';
+import { getSkillIconByName } from '../../utils/skillIcons';
+import { useMediaQuery } from '../../utils/useIsMobile';
 
 const SKILL_ICONS = {
   'react.js':          { icon: SiReact,      role: 'UI Library' },
@@ -61,10 +61,7 @@ const inferCategory = (name = '', explicitCategory) => {
 };
 
 const resolveIconComponent = (name, iconName) => {
-  if (iconName && (FaIcons[iconName] || SiIcons[iconName])) {
-    return FaIcons[iconName] || SiIcons[iconName];
-  }
-  return SKILL_ICONS[(name || '').toLowerCase()]?.icon || FiCode;
+  return getSkillIconByName(iconName) || SKILL_ICONS[(name || '').toLowerCase()]?.icon || FiCode;
 };
 
 const DEFAULT_GROUPS = [
@@ -131,6 +128,7 @@ const Skills = () => {
   const [groups, setGroups] = useState(DEFAULT_GROUPS);
   const [activeTab, setActiveTab] = useState('all');
   const sectionRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 860px)');
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -181,7 +179,7 @@ const Skills = () => {
 
       <div className="skills-matrix-inner">
         <div className="skills-split-layout">
-          <motion.aside className="skills-rail" style={{ y: leftY }}>
+          <motion.aside className="skills-rail" style={isMobile ? undefined : { y: leftY }}>
             <div className="skills-rail-head">
               <span className="skills-rail-num">02 // STACK</span>
               <h2 className="skills-rail-title">
@@ -225,15 +223,15 @@ const Skills = () => {
             </nav>
           </motion.aside>
 
-          <motion.div className="skills-stage" style={{ y: rightY }}>
+          <motion.div className="skills-stage" style={isMobile ? undefined : { y: rightY }}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
                 className="skills-card-grid"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               >
                 {visibleItems.map((item, idx) => {
                   const IconComp = resolveIconComponent(item.name, item.icon);
@@ -243,14 +241,14 @@ const Skills = () => {
                     <motion.div
                       key={item._id || item.name}
                       className="matrix-card"
-                      initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                      initial={{ opacity: 0, y: 12, scale: 0.97 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       transition={{
-                        duration: 0.4,
-                        delay: idx * 0.035,
+                        duration: 0.28,
+                        delay: Math.min(idx, 5) * 0.025,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      whileHover={{ y: -5 }}
+                      whileHover={isMobile ? undefined : { y: -5 }}
                     >
                       <div className="matrix-card-top">
                         <span className="matrix-icon-box" aria-hidden="true">

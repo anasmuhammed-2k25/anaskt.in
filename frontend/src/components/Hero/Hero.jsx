@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { removeBackgroundRMBG3 } from '../../utils/removeBackground';
 import { useProfile } from '../../ProfileContext';
+import { useMediaQuery } from '../../utils/useIsMobile';
 import './Hero.css';
 
 const HERO_SOURCE_IMAGE = import.meta.env.VITE_HERO_SOURCE_IMAGE;
@@ -10,6 +11,7 @@ const Hero = () => {
   const { profile, resolveMediaUrl } = useProfile();
   const [briaCutoutUrl, setBriaCutoutUrl] = useState(null);
   const heroRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 860px)');
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -57,7 +59,7 @@ const Hero = () => {
       <div className="editorial-hero-bg" aria-hidden="true">
         <motion.div
           className="hero-crimson-spotlight"
-          style={{ scale: spotlightScale, x: spotlightX }}
+          style={isMobile ? undefined : { scale: spotlightScale, x: spotlightX }}
         />
         <div className="hero-crimson-ambient" />
         <div className="hero-vignette" />
@@ -67,10 +69,10 @@ const Hero = () => {
         {/* Giant Serif Backdrop Title */}
         <motion.div
           className="hero-portfolio-wrap"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          style={{ y: wordY, scale: wordScale, opacity: wordOpacity }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          style={isMobile ? undefined : { y: wordY, scale: wordScale, opacity: wordOpacity }}
         >
           <span className="hero-portfolio-word" aria-label="Portfolio">
             PORTFOLIO
@@ -80,7 +82,7 @@ const Hero = () => {
         {/* Left Column Editorial Typography */}
         <motion.div
           className="hero-left-copy"
-          style={{ y: copyY, opacity: copyOpacity }}
+          style={isMobile ? undefined : { y: copyY, opacity: copyOpacity }}
         >
           <motion.h1
             className="hero-role-heading"
@@ -117,10 +119,10 @@ const Hero = () => {
         {/* Right Side Model Cutout Anchored Flush to Bottom */}
         <motion.div
           className="hero-model-wrap"
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          style={{ y: modelY, scale: modelScale, opacity: modelOpacity }}
+          transition={{ duration: 0.8, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          style={isMobile ? undefined : { y: modelY, scale: modelScale, opacity: modelOpacity }}
         >
           <div className="hero-model-halo" aria-hidden="true" />
           <img

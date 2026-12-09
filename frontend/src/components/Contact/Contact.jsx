@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser';
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 import { FiCheck, FiAlertCircle, FiSend, FiCopy, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
 import { useProfile } from '../../ProfileContext';
+import { useMediaQuery } from '../../utils/useIsMobile';
 import './Contact.css';
 
 import { API_URL, apiFetch } from '../../api';
@@ -30,6 +31,7 @@ const Contact = () => {
   const sectionRef = useRef(null);
   const submitLockRef = useRef(false);
   const lastSubmittedRef = useRef({ key: '', at: 0 });
+  const isMobile = useMediaQuery('(max-width: 960px)');
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -191,7 +193,7 @@ const Contact = () => {
           {/* Left — Interactive Direct Connect Card */}
           <motion.div
             className="contact-connect-panel"
-            style={{ y: leftColY }}
+            style={isMobile ? undefined : { y: leftColY }}
           >
             <div className="connect-panel-head">
               <span className="connect-code">CONNECT // DIRECT</span>
@@ -273,7 +275,7 @@ const Contact = () => {
           {/* Right — Interactive Message Console */}
           <motion.div
             className="contact-console-card"
-            style={{ y: rightColY }}
+            style={isMobile ? undefined : { y: rightColY }}
           >
             <div className="console-top-bar" aria-hidden="true">
               <span className="console-dots">

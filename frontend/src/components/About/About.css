@@ -361,38 +361,39 @@
   }
   .about-poster-stage {
     min-height: auto;
-    padding: 44px 20px 48px;
+    padding: 52px 20px 52px;
   }
   .about-giant-title {
-    font-size: clamp(3.6rem, 19vw, 6.2rem);
-    transform: scaleY(1.18);
+    font-size: clamp(3rem, 15.8vw, 5.4rem);
+    line-height: 0.88;
+    transform: scaleY(1.12);
   }
   .about-poster-foreground {
     grid-template-columns: 1fr;
-    margin-top: -28px;
-    gap: 28px;
+    margin-top: 8px;
+    gap: 24px;
   }
   .about-cutout-col {
-    height: 400px;
+    height: clamp(270px, 42svh, 350px);
     justify-content: center;
   }
   .about-cutout-img {
-    width: 92%;
-    max-width: 340px;
+    width: auto;
+    max-width: min(300px, 85%);
     max-height: 100%;
   }
+  /* Hide overlapping name signature over cutout in mobile view */
   .about-signature-block {
-    left: 50%;
-    transform: translateX(-50%);
-    align-items: center;
-    bottom: 18px;
-    width: 100%;
-    text-align: center;
+    display: none !important;
   }
   .about-bio-col {
     align-items: center;
     text-align: center;
     padding-bottom: 0;
+  }
+  .about-poster-bio {
+    font-size: 0.94rem;
+    line-height: 1.68;
   }
   .about-poster-metrics,
   .about-poster-tags,
@@ -401,5 +402,24 @@
   }
   .poster-metric {
     align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-resume-row {
+    width: 100%;
+    gap: 10px;
+  }
+  .about-resume-btn,
+  .about-resume-preview {
+    justify-content: center;
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+  .about-poster-metrics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
 }

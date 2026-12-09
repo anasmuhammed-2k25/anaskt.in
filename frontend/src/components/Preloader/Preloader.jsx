@@ -7,36 +7,41 @@ const Preloader = ({ onFinish }) => {
   const [isFinished, setIsFinished] = useState(false);
 
   useEffect(() => {
+    let finishTimer;
+    let exitTimer;
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(timer);
-          setTimeout(() => {
+          finishTimer = setTimeout(() => {
             setIsFinished(true);
-            setTimeout(() => {
+            exitTimer = setTimeout(() => {
               if (onFinish) onFinish();
-            }, 800);
-          }, 300);
+            }, 480);
+          }, 120);
           return 100;
         }
-        return prev + Math.floor(Math.random() * 8) + 4;
+        return Math.min(100, prev + Math.floor(Math.random() * 10) + 12);
       });
-    }, 38);
+    }, 24);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(finishTimer);
+      clearTimeout(exitTimer);
+    };
   }, [onFinish]);
 
   return (
     <AnimatePresence>
       {!isFinished && (
         <div className="preloader-container">
-
           {/* Top Curtain Half */}
           <motion.div
             className="preloader-curtain curtain-top"
             initial={{ y: 0 }}
             exit={{ y: '-100%' }}
-            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
           />
 
           {/* Bottom Curtain Half */}
@@ -44,15 +49,15 @@ const Preloader = ({ onFinish }) => {
             className="preloader-curtain curtain-bottom"
             initial={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
           />
 
           {/* Central Classic Content */}
           <motion.div
             className="preloader-content"
             initial={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
+            exit={{ opacity: 0, scale: 0.94 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             <div className="preloader-gold-glow" />
 
@@ -67,7 +72,7 @@ const Preloader = ({ onFinish }) => {
 
             {/* Classic Typography */}
             <h2 className="preloader-classic-title">Muhammed Anas K.T</h2>
-            
+
             <div className="preloader-line-divider">
               <div className="gold-line" />
               <span className="gold-star">✦</span>
@@ -89,7 +94,6 @@ const Preloader = ({ onFinish }) => {
               </span>
             </div>
           </motion.div>
-
         </div>
       )}
     </AnimatePresence>

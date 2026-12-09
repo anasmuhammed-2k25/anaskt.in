@@ -79,5 +79,15 @@
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-  .footer-inner { flex-direction: column; text-align: center; padding: 28px 20px; }
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 14px;
+  }
+  .footer-link,
+  .footer-top-btn {
+    width: 42px;
+    height: 42px;
+  }
 }

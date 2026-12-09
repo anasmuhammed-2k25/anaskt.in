@@ -5,6 +5,8 @@ import { FiExternalLink, FiChevronLeft, FiChevronRight, FiBookOpen, FiArrowUpRig
 import './Projects.css';
 
 import { API_URL, apiFetch } from '../../api';
+import { useMediaQuery } from '../../utils/useIsMobile';
+
 const DEFAULT_FALLBACK_IMG = '/image/ChatGPT Image Apr 26, 2026, 07_44_44 PM.png';
 
 const fallbackProjects = [
@@ -43,7 +45,14 @@ const fallbackProjects = [
   },
 ];
 
-/* ── Single 3D Flipping Book Page Spread (New Sleek Case-Study Style) ── */
+const resolveProjectImgUrl = (path) => {
+  if (!path) return DEFAULT_FALLBACK_IMG;
+  if (path.startsWith('http') || path.startsWith('/image/')) return path;
+  if (path.startsWith('/')) return `${API_URL || ''}${path}`;
+  return `${API_URL || ''}/images/${path}`;
+};
+
+/* ── Single 3D Flipping Book Page Spread (Desktop) ── */
 const BookPageSpread = ({ p, i, total, progress, src, isActive }) => {
   const isLast = i === total - 1;
   const slice = 1 / total;
@@ -167,9 +176,8 @@ const BookPageSpread = ({ p, i, total, progress, src, isActive }) => {
   );
 };
 
-/* ── Projects Book Section ─────────────────────────────────── */
-const Projects = () => {
-  const [projects, setProjects] = useState(fallbackProjects);
+/* ── Desktop 3D Book Container (only mounted on > 860px) ─────── */
+const DesktopProjectsBook = ({ projects }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef(null);
 
@@ -179,8 +187,8 @@ const Projects = () => {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
+    stiffness: 130,
+    damping: 28,
     restDelta: 0.001,
   });
 
@@ -191,27 +199,6 @@ const Projects = () => {
     );
     setActiveIndex((prev) => (prev === idx ? prev : idx));
   });
-
-  useEffect(() => {
-    if (!API_URL) return;
-    apiFetch(`${API_URL}/projects`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.success && Array.isArray(d.data) && d.data.length > 0) {
-          setProjects(d.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const resolveUrl = (path) => {
-    if (!path) return DEFAULT_FALLBACK_IMG;
-    if (path.startsWith('http') || path.startsWith('/image/')) return path;
-    if (path.startsWith('/')) return `${API_URL || ''}${path}`;
-    return `${API_URL || ''}/images/${path}`;
-  };
-
-  const getImg = (p) => resolveUrl(p?.thumbnail || p?.image);
 
   const jumpToPage = (idx) => {
     const el = trackRef.current;
@@ -292,7 +279,7 @@ const Projects = () => {
                   i={i}
                   total={projects.length}
                   progress={smoothProgress}
-                  src={getImg(p)}
+                  src={resolveProjectImgUrl(p?.thumbnail || p?.image)}
                   isActive={activeIndex === i}
                 />
               ))}
@@ -307,9 +294,49 @@ const Projects = () => {
           </div>
         </div>
       </div>
+    </section>
+  );
+};
 
-      {/* Mobile Clean Vertical Cards */}
-      <div className="projects-mobile-list">
+/* ── Mobile Swipeable Editorial Book Deck (only mounted on <= 860px) ─ */
+const MobileProjectsDeck = ({ projects }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const carouselRef = useRef(null);
+  const cardRefs = useRef([]);
+
+  const handleTrackScroll = () => {
+    const track = carouselRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = 0;
+    let minDistance = Infinity;
+    cardRefs.current.forEach((card, i) => {
+      if (!card) return;
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(cardCenter - center);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = i;
+      }
+    });
+    setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx));
+  };
+
+  const scrollToCard = (idx) => {
+    const clamped = Math.max(0, Math.min(projects.length - 1, idx));
+    const card = cardRefs.current[clamped];
+    const track = carouselRef.current;
+    if (!card || !track) return;
+    const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    setActiveIndex(clamped);
+  };
+
+  const progressRatio = projects.length > 0 ? (activeIndex + 1) / projects.length : 1;
+
+  return (
+    <section className="projects-book-section projects-mobile-section" id="projects">
+      <div className="projects-mobile-header-wrap">
         <div className="projects-header">
           <span className="projects-num">03</span>
           <div>
@@ -320,49 +347,146 @@ const Projects = () => {
           </div>
         </div>
 
-        {projects.map((p, i) => (
-          <article key={p._id || i} className="mobile-project-card">
-            <div className="book-img-frame">
-              <img
-                src={resolveUrl(p.thumbnail || p.image)}
-                alt={p.title}
-                className="book-img"
-                loading="lazy"
-                onError={(e) => {
-                  e.target.src = DEFAULT_FALLBACK_IMG;
-                }}
-              />
-            </div>
-            <div className="mobile-project-body">
-              <span className="book-cat-pill">
-                {String(i + 1).padStart(2, '0')} · {p.category || 'Full-Stack'}
-              </span>
-              <h3 className="book-project-title">{p.title}</h3>
-              <p className="book-project-desc">{p.description}</p>
-              <div className="book-tags">
-                {(p.tags || []).map((t) => (
-                  <span key={t} className="book-tech-pill">
-                    {t}
+        <div className="mobile-book-toolbar">
+          <span className="book-hint">
+            <FiBookOpen size={13} /> Swipe cards
+          </span>
+
+          <div className="book-nav-pills">
+            <button
+              type="button"
+              className="book-arrow-btn"
+              onClick={() => scrollToCard(activeIndex - 1)}
+              disabled={activeIndex === 0}
+              aria-label="Previous project"
+            >
+              <FiChevronLeft size={16} />
+            </button>
+            {projects.map((p, idx) => (
+              <button
+                key={p._id || idx}
+                type="button"
+                className={`book-dot-btn ${activeIndex === idx ? 'active' : ''}`}
+                onClick={() => scrollToCard(idx)}
+                aria-label={`View project ${idx + 1}`}
+              >
+                {String(idx + 1).padStart(2, '0')}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="book-arrow-btn"
+              onClick={() => scrollToCard(activeIndex + 1)}
+              disabled={activeIndex === projects.length - 1}
+              aria-label="Next project"
+            >
+              <FiChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="mobile-book-track"
+        ref={carouselRef}
+        onScroll={handleTrackScroll}
+      >
+        {projects.map((p, i) => {
+          const folioNum = String(i + 1).padStart(2, '0');
+          return (
+            <article
+              key={p._id || i}
+              ref={(el) => { cardRefs.current[i] = el; }}
+              className={`mobile-project-card ${activeIndex === i ? 'active' : ''}`}
+            >
+              <div className="book-img-frame">
+                <img
+                  src={resolveProjectImgUrl(p?.thumbnail || p?.image)}
+                  alt={p.title}
+                  className="book-img"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.target.src = DEFAULT_FALLBACK_IMG;
+                  }}
+                />
+                <div className="book-img-overlay" aria-hidden="true" />
+                <div className="book-img-corner-badge">
+                  <span>CASE STUDY {folioNum}</span>
+                  <FiArrowUpRight size={12} />
+                </div>
+              </div>
+
+              <div className="mobile-project-body">
+                <div className="book-meta-row">
+                  <span className="book-page-folio">
+                    {folioNum} / {String(projects.length).padStart(2, '0')}
                   </span>
-                ))}
+                  <span className="book-cat-pill">{p.category || 'Full-Stack'}</span>
+                </div>
+
+                <h3 className="book-project-title">{p.title}</h3>
+                <div className="book-title-accent" />
+                <p className="book-project-desc">{p.description}</p>
+
+                <div className="book-tags">
+                  {(p.tags || []).map((t) => (
+                    <span key={t} className="book-tech-pill">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="book-links">
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noreferrer" className="book-btn-primary">
+                      <FiExternalLink size={14} /> Live Demo
+                    </a>
+                  )}
+                  {p.github && (
+                    <a href={p.github} target="_blank" rel="noreferrer" className="book-btn-secondary">
+                      <FaGithub size={14} /> Source Code
+                    </a>
+                  )}
+                </div>
               </div>
-              <div className="book-links">
-                {p.demo && (
-                  <a href={p.demo} target="_blank" rel="noreferrer" className="book-btn-primary">
-                    <FiExternalLink size={14} /> Live Demo
-                  </a>
-                )}
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noreferrer" className="book-btn-secondary">
-                    <FaGithub size={14} /> Source Code
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="mobile-book-progress-wrap" aria-hidden="true">
+        <div className="book-progress-track">
+          <div
+            className="book-progress-fill mobile-book-progress-fill"
+            style={{ transform: `scaleX(${progressRatio})` }}
+          />
+        </div>
       </div>
     </section>
+  );
+};
+
+/* ── Root Projects Export ─────────────────────────────────── */
+const Projects = () => {
+  const [projects, setProjects] = useState(fallbackProjects);
+  const isMobile = useMediaQuery('(max-width: 860px)');
+
+  useEffect(() => {
+    if (!API_URL) return;
+    apiFetch(`${API_URL}/projects`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && Array.isArray(d.data) && d.data.length > 0) {
+          setProjects(d.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  return isMobile ? (
+    <MobileProjectsDeck projects={projects} />
+  ) : (
+    <DesktopProjectsBook projects={projects} />
   );
 };
 

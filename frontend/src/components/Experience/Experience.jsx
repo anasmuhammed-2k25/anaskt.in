@@ -4,6 +4,7 @@ import { FiBriefcase, FiAward, FiMapPin, FiCalendar } from 'react-icons/fi';
 import './Experience.css';
 
 import { API_URL, apiFetch } from '../../api';
+import { useMediaQuery } from '../../utils/useIsMobile';
 
 const fallbackExperience = [
   {
@@ -48,6 +49,7 @@ const Experience = () => {
   const [data, setData] = useState(fallbackExperience);
   const [filter, setFilter] = useState('all');
   const timelineRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 860px)');
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -143,8 +145,15 @@ const Experience = () => {
             aria-hidden="true"
           />
 
-          <AnimatePresence mode="popLayout">
-            <ul className="experience-list">
+          <AnimatePresence mode="wait">
+            <motion.ul
+              key={filter}
+              className="experience-list"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24 }}
+            >
               {filtered.map((item, i) => {
                 const isWork = inferType(item) === 'work';
                 const Icon = isWork ? FiBriefcase : FiAward;
@@ -152,23 +161,21 @@ const Experience = () => {
                 return (
                   <motion.li
                     key={item._id || `${item.title}-${i}`}
-                    layout
                     className="experience-entry"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.5,
-                      delay: i * 0.08,
+                      duration: 0.35,
+                      delay: Math.min(i, 4) * 0.05,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    viewport={{ once: true, margin: '-40px' }}
+                    viewport={{ once: true, margin: '-20px' }}
                   >
                     <span className="exp-node-dot" aria-hidden="true" />
 
                     <motion.div
                       className="exp-card"
-                      whileHover={{ y: -4 }}
+                      whileHover={isMobile ? undefined : { y: -4 }}
                       transition={{ duration: 0.22 }}
                     >
                       <span className="exp-card-watermark" aria-hidden="true">
@@ -198,7 +205,7 @@ const Experience = () => {
                   </motion.li>
                 );
               })}
-            </ul>
+            </motion.ul>
           </AnimatePresence>
         </div>
       </div>

@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaTrash, FaEdit } from "react-icons/fa";
-import * as FaIcons from "react-icons/fa";
-import * as SiIcons from "react-icons/si";
 import "./Dashboard/dashboard.css";
 
 import { API_URL, apiFetch } from '../api';
+import { getSkillIconByName } from '../utils/skillIcons';
 
-const getIcon = (iconName) => FaIcons[iconName] || SiIcons[iconName] || null;
+const getIcon = (iconName) => getSkillIconByName(iconName);
 
 const ListSkills = () => {
   const navigate = useNavigate();

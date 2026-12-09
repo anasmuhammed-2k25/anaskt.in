@@ -522,16 +522,47 @@
 }
 
 @media (max-width: 640px) {
+  .contact-section {
+    padding: var(--section-py-sm) 0 72px;
+  }
   .contact-inner {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+  .contact-top-row {
+    margin-bottom: 28px;
+    gap: 14px;
+  }
+  .contact-availability-pill {
+    font-size: 0.62rem;
+    padding: 7px 12px;
   }
   .contact-connect-panel,
   .contact-form {
-    padding: 20px;
+    padding: 18px;
+  }
+  .contact-email-card {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .contact-copy-btn {
+    margin-left: auto;
+    min-height: 36px;
   }
   .contact-quick-tiles,
   .contact-social-grid,
   .form-row-two {
     grid-template-columns: 1fr;
+  }
+  .topic-chip {
+    padding: 8px 12px;
+  }
+  .form-field input,
+  .form-field textarea {
+    font-size: 16px;
+  }
+  .contact-send-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
   }
 }

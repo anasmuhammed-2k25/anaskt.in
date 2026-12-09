@@ -334,17 +334,59 @@
 
 @media (max-width: 680px) {
   .skills-matrix-inner {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+  .skills-split-layout {
+    gap: 26px;
+  }
+  .skills-rail {
+    gap: 18px;
   }
   .skills-rail-nav {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rail-tab {
+    padding: 11px 12px;
+    min-height: 44px;
+  }
+  .rail-tab:first-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .rail-tab-left {
+    gap: 7px;
+    min-width: 0;
+  }
+  .rail-tab-label {
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .skills-card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .matrix-card {
+    padding: 14px;
+    min-height: 112px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+  .matrix-icon-box {
+    width: 36px;
+    height: 36px;
+  }
+  .matrix-card-name {
+    font-size: 0.88rem;
+  }
+  .skills-soft-panel {
+    padding: 16px;
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 350px) {
   .skills-card-grid {
     grid-template-columns: 1fr;
   }

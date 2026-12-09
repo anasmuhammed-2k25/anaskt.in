@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { FiDownload, FiExternalLink } from 'react-icons/fi';
 import { useProfile } from '../../ProfileContext';
+import { useMediaQuery } from '../../utils/useIsMobile';
 import './About.css';
 
 const TECHS = [
@@ -48,6 +49,7 @@ const About = () => {
   const { profile, resolveMediaUrl } = useProfile();
   const sectionRef = useRef(null);
   const [metricsActive, setMetricsActive] = useState(false);
+  const isMobile = useMediaQuery('(max-width: 860px)');
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -92,17 +94,17 @@ const About = () => {
   return (
     <section className="about-poster-section" id="about" ref={sectionRef}>
       <div className="about-poster-bg" aria-hidden="true">
-        <motion.div className="about-crimson-glow" style={{ scale: glowScale }} />
+        <motion.div className="about-crimson-glow" style={isMobile ? undefined : { scale: glowScale }} />
         <div className="about-vignette" />
       </div>
 
       <div className="about-poster-stage">
         <motion.div
           className="about-giant-wrap"
-          style={{ y: titleY, scale: titleScale }}
+          style={isMobile ? undefined : { y: titleY, scale: titleScale }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
         >
           <h2 className="about-giant-title" aria-label="About Me">
@@ -114,10 +116,10 @@ const About = () => {
         <div className="about-poster-foreground">
           <motion.div
             className="about-cutout-col"
-            style={{ y: cutoutY, scale: cutoutScale }}
+            style={isMobile ? undefined : { y: cutoutY, scale: cutoutScale }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true }}
           >
             <div className="about-cutout-halo" aria-hidden="true" />
@@ -125,6 +127,7 @@ const About = () => {
               src={aboutImgSrc}
               alt={profile.name}
               className="about-cutout-img"
+              loading="lazy"
               onError={(e) => {
                 e.currentTarget.src = '/image/anas_hero_cutout.png';
               }}
@@ -132,7 +135,7 @@ const About = () => {
 
             <motion.div
               className="about-signature-block"
-              style={{ y: signatureY }}
+              style={isMobile ? undefined : { y: signatureY }}
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -147,7 +150,7 @@ const About = () => {
 
           <motion.div
             className="about-bio-col"
-            style={{ y: bioY }}
+            style={isMobile ? undefined : { y: bioY }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}

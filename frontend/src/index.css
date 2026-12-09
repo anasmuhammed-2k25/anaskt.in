@@ -65,8 +65,10 @@
 
 html {
   scroll-padding-top: 80px;
+  scroll-behavior: smooth;
   font-size: 16px;
   background: var(--c-bg);
+  overflow-x: clip;
 }
 
 body {
@@ -75,8 +77,14 @@ body {
   color: var(--c-text);
   line-height: 1.7;
   overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+a, button, input, textarea, select, [role="button"] {
+  touch-action: manipulation;
 }
 
 /* ── Scrollbar ── */
@@ -92,7 +100,8 @@ body {
   height: 2px;
   background: var(--c-accent);
   z-index: 99999;
-  transition: width 0.1s linear;
+  will-change: transform;
+  pointer-events: none;
 }
 
 /* ── Container ── */
@@ -237,9 +246,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  html { scroll-padding-top: 68px; }
   .container { padding: 0 20px; }
   :root {
-    --section-py: 64px;
-    --section-py-sm: 48px;
+    --section-py: 60px;
+    --section-py-sm: 44px;
   }
 }

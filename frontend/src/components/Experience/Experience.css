@@ -276,25 +276,51 @@
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .experience-inner {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+  .experience-top-bar {
+    gap: 18px;
+    margin-bottom: 32px;
   }
   .experience-timeline-wrap {
-    padding-left: 30px;
+    padding-left: 26px;
   }
   .experience-spine-track,
   .experience-spine-fill {
-    left: 6px;
+    left: 5px;
   }
   .exp-node-dot {
-    left: -30px;
+    left: -26px;
+    top: 22px;
     width: 12px;
     height: 12px;
   }
   .exp-card {
-    padding: 20px;
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+  .exp-role {
+    font-size: 1.08rem;
+  }
+  .exp-desc {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+  .exp-card-watermark {
+    font-size: 3.6rem;
+    right: 14px;
+    bottom: -8px;
   }
   .exp-filter-bar {
     width: 100%;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .exp-filter-btn {
+    padding: 9px 6px;
+    font-size: 0.63rem;
+    letter-spacing: 0.05em;
+    min-height: 38px;
+    text-align: center;
   }
 }
