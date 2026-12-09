@@ -40,21 +40,44 @@ const app = express();
 // Safe cached MongoDB connection (works locally and in Vercel serverless)
 let dbConnectionPromise = null;
 const ensureDbConnected = async () => {
-  if (mongoose.connection.readyState === 1) return;
-  if (!process.env.MONGO_URI) return;
-  if (!dbConnectionPromise) {
-    dbConnectionPromise = mongoose
-      .connect(process.env.MONGO_URI)
-      .then(() => console.log("MongoDB Connected ✅"))
-      .catch((err) => {
-        console.log("DB Error ❌:", err);
+  if (mongoose.connection.readyState === 1) return true;
+  if (!process.env.MONGO_URI) return false;
+
+  if (mongoose.connection.readyState === 2 && !dbConnectionPromise) {
+    dbConnectionPromise = mongoose.connection
+      .asPromise()
+      .catch(() => null)
+      .finally(() => {
         dbConnectionPromise = null;
       });
   }
+
+  if (!dbConnectionPromise) {
+    dbConnectionPromise = mongoose
+      .connect(process.env.MONGO_URI, {
+        serverSelectionTimeoutMS: 8000,
+        maxPoolSize: 10
+      })
+      .then(() => {
+        console.log("MongoDB Connected ✅");
+        return true;
+      })
+      .catch((err) => {
+        console.log("DB Error ❌:", err);
+        return false;
+      })
+      .finally(() => {
+        dbConnectionPromise = null;
+      });
+  }
+
   await dbConnectionPromise;
+  return mongoose.connection.readyState === 1;
 };
 
-ensureDbConnected();
+if (!process.env.VERCEL) {
+  ensureDbConnected();
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -93,13 +116,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(async (req, res, next) => {
-  await ensureDbConnected();
   const dbOptional =
     req.method === "OPTIONS" ||
     req.path === "/" ||
     req.path === "/remove-background" ||
     req.path.startsWith("/images");
-  if (!dbOptional && mongoose.connection.readyState !== 1) {
+  let connected = await ensureDbConnected();
+  if (!connected && !dbOptional) {
+    connected = await ensureDbConnected();
+  }
+  if (!dbOptional && !connected) {
     return res.status(503).json({
       success: false,
       message: "Database connection unavailable"
