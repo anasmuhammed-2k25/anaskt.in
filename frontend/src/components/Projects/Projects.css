@@ -273,11 +273,11 @@
 .mockup-canvas {
   position: relative;
   flex: 1;
-  padding: 20px 22px;
+  padding: 20px 22px 54px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   overflow: hidden;
   background-image:
     linear-gradient(rgba(168, 28, 34, 0.08) 1px, transparent 1px),
@@ -617,7 +617,7 @@
 @media (max-width: 860px) {
   .projects-book-section {
     height: auto;
-    padding: var(--section-py-sm) 0;
+    padding: 68px 0 var(--section-py-sm);
     background:
       radial-gradient(ellipse 62% 48% at 85% 24%, rgba(168, 16, 22, 0.18) 0%, transparent 70%),
       #060405;

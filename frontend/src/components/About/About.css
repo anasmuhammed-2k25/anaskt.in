@@ -368,7 +368,7 @@
   }
   .about-poster-stage {
     min-height: auto;
-    padding: 52px 20px 52px;
+    padding: 76px 20px 52px;
   }
   .about-giant-title {
     font-size: clamp(3rem, 15.8vw, 5.4rem);

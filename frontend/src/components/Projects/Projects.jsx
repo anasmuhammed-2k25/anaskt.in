@@ -79,11 +79,6 @@ const ProjectPreviewFrame = ({ project, folioNum }) => {
               <span>{project.category || 'Full-Stack App'}</span>
             </div>
             <div className="mockup-title-ghost">{project.title}</div>
-            <div className="mockup-stack-row">
-              {(project.tags || []).slice(0, 3).map((tag) => (
-                <span key={tag} className="mockup-chip">{tag}</span>
-              ))}
-            </div>
           </div>
         </div>
       )}
