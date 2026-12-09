@@ -28,6 +28,8 @@ const Contact = () => {
   const [topic,      setTopic]      = useState(TOPICS[0]);
   const [formData,   setFormData]   = useState({ name: '', email: '', message: '' });
   const sectionRef = useRef(null);
+  const submitLockRef = useRef(false);
+  const lastSubmittedRef = useRef({ key: '', at: 0 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -50,6 +52,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitLockRef.current || submitting) return;
+
     setErrorMsg('');
     setSubmitted(false);
 
@@ -67,45 +71,89 @@ const Contact = () => {
     }
 
     const fullMessage = `[${topic}] ${messageBody}`;
+    const submissionKey = `${name}|${email.toLowerCase()}|${fullMessage}`;
+    const now = Date.now();
+    if (
+      lastSubmittedRef.current.key === submissionKey &&
+      now - lastSubmittedRef.current.at < 60000
+    ) {
+      setErrorMsg('You already sent this message moments ago. Please update your message before sending again.');
+      return;
+    }
+
+    submitLockRef.current = true;
     setSubmitting(true);
     let savedToBackend = false;
     let sentViaEmailJs = false;
 
     try {
       if (API_URL) {
-        const res = await apiFetch(`${API_URL}/contact`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, message: fullMessage }),
-        });
-        const data = await res.json();
-        if (res.ok && data?.success) {
-          savedToBackend = true;
+        let res;
+        try {
+          res = await apiFetch(`${API_URL}/contact`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message: fullMessage }),
+          });
+        } catch {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false && profile.email) {
+            const subject = encodeURIComponent(`[${topic}] Inquiry from ${name}`);
+            const body = encodeURIComponent(`From: ${name} (${email})\n\n${messageBody}`);
+            window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+            lastSubmittedRef.current = { key: submissionKey, at: Date.now() };
+            setSubmitted(true);
+            setFormData({ name: '', email: '', message: '' });
+            setTimeout(() => setSubmitted(false), 6000);
+            return;
+          }
+          throw new Error(
+            `Unable to reach the server right now. Please try again or email ${profile.email || 'directly'}.`
+          );
         }
+
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          throw new Error(
+            data?.message || `Failed to send message (status ${res.status}). Please try again.`
+          );
+        }
+        savedToBackend = true;
       }
 
       if (EMAILJS_SERVICE && EMAILJS_TEMPLATE && EMAILJS_KEY) {
-        await emailjs.send(
-          EMAILJS_SERVICE,
-          EMAILJS_TEMPLATE,
-          { from_name: name, from_email: email, topic, message: fullMessage, to_email: profile.email },
-          EMAILJS_KEY
-        );
-        sentViaEmailJs = true;
+        try {
+          await emailjs.send(
+            EMAILJS_SERVICE,
+            EMAILJS_TEMPLATE,
+            { from_name: name, from_email: email, topic, message: fullMessage, to_email: profile.email },
+            EMAILJS_KEY
+          );
+          sentViaEmailJs = true;
+        } catch (emailErr) {
+          if (!savedToBackend) throw emailErr;
+        }
       }
 
       if (!savedToBackend && !sentViaEmailJs) {
-        const subject = encodeURIComponent(`[${topic}] Inquiry from ${name}`);
-        const body = encodeURIComponent(`From: ${name} (${email})\n\n${messageBody}`);
-        window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+        if (!API_URL && profile.email) {
+          const subject = encodeURIComponent(`[${topic}] Inquiry from ${name}`);
+          const body = encodeURIComponent(`From: ${name} (${email})\n\n${messageBody}`);
+          window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+        } else {
+          throw new Error('Could not send message right now. Please try emailing directly.');
+        }
       }
 
+      lastSubmittedRef.current = { key: submissionKey, at: Date.now() };
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setSubmitted(false), 6000);
-    } catch {
-      setErrorMsg('Could not send message right now. Please try emailing directly.');
+    } catch (err) {
+      setErrorMsg(
+        err?.message || 'Could not send message right now. Please try emailing directly.'
+      );
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };
